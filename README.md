@@ -2,7 +2,7 @@
 
 **Live site: [kevinha.vercel.app](https://kevinha.vercel.app)**
 
-![Hero section of the portfolio: name, tagline and an animated agent network](docs/screenshot-hero.png)
+![Hero section of the portfolio in play mode: name, tagline, the animated agent network and the 3D Planner agent greeting the visitor](docs/screenshot-hero.png)
 
 My personal portfolio, built around a multi-agent theme: an ambient
 agent-network hero, a skills node graph, a project grid and a working
@@ -12,7 +12,10 @@ match, and shows each agent's work in a live log.
 
 There is also a **play mode**: switch it on in the nav and a small 3D Planner
 agent appears that you can walk around the page (WASD or arrow keys, a
-joystick on touch screens). It comments on each section as it passes through.
+joystick on touch screens). It comments on each section as it passes through,
+reacts when you click it, and gets carried along when you scroll. Everything it
+says about me is drawn from the same knowledge base as the agents, so it never
+claims more than the site does.
 
 What makes the demo more than a chatbot wrapper:
 
@@ -155,6 +158,12 @@ components/agent-demo/   # structured by agent ROLE, not by data domain
   pipeline.ts            #   LLM engine with the rule-based fallback
   AgentDemo.tsx          #   UI shell: input, node trace, log panel, answer
   AgentContext.tsx       #   shares the result with ProjectGrid + Nav status
+components/play-mode/    # the walkable 3D agent (three.js, loaded on demand)
+  PlayModeToggle.tsx     #   nav button that switches play mode on and off
+  PlayStage.tsx          #   movement, speech bubble, touch joystick, poke and scroll
+  robot.ts               #   the Planner agent built as a three.js character
+  lines.ts               #   what it says in each section, drawn from /data
+  store.ts               #   on/off state shared by the toggle and the stage
 ```
 
 Editing site content means editing the JSON files in `frontend/data`, not
